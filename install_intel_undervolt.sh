@@ -5,9 +5,6 @@ set -euo pipefail
 # It installs dependencies, creates an apply script, and configures a systemd service
 # to apply -160 mV to both core and cache at boot and on demand.
 
-REQUIRED_UNDERVOLT_CORE_MV="-160"
-REQUIRED_UNDERVOLT_CACHE_MV="-160"
-
 if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
   echo "This script must be run as root via sudo." >&2
   exit 1
